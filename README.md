@@ -1,5 +1,7 @@
 # Loan Default Predictor
 
+Fork of [Aliza Shahid's loan-default-predictor](https://github.com/Aliza-Shahid/loan-default-predictor). My fixes were merged upstream in PR #1 (13 Nov 2026).
+
 Estimates the probability that a borrower becomes 90+ days late on a loan within two years, using a leakage-free scikit-learn pipeline, calibrated probabilities, and SHAP explanations for every prediction.
 
 **Live demo:** [loan-default-predictor-predictor.streamlit.app](https://loan-default-predictor-predictor.streamlit.app/)
@@ -113,7 +115,7 @@ loan-default-predictor/
 ## Run it locally
 
 ```bash
-git clone https://github.com/Aliza-Shahid/loan-default-predictor.git
+git clone https://github.com/bassam-111/loan-default-predictor.git
 cd loan-default-predictor
 python -m venv venv
 venv\Scripts\activate        # macOS/Linux: source venv/bin/activate
