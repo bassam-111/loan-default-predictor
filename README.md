@@ -4,11 +4,30 @@ Fork of [Aliza Shahid's loan-default-predictor](https://github.com/Aliza-Shahid/
 
 Estimates the probability that a borrower becomes 90+ days late on a loan within two years, using a leakage-free scikit-learn pipeline, calibrated probabilities, and SHAP explanations for every prediction.
 
-**Live demo:** [loan-default-predictor-predictor.streamlit.app](https://loan-default-predictor-predictor.streamlit.app/)
+**Published demo link:** [loan-default-predictor-predictor.streamlit.app](https://loan-default-predictor-predictor.streamlit.app/) — ownership of this deployment is unverified; it is linked as published, not claimed as Bassam's deployment.
 
 | Safe borrower | Risky borrower |
 |---|---|
 | ![Low risk](reports/app_low_risk.png) | ![High risk](reports/app_high_risk.png) |
+
+## Contribution and attribution
+
+This is a fork of [Aliza Shahid's loan-default-predictor](https://github.com/Aliza-Shahid/loan-default-predictor). The original project — dataset analysis, modelling notebooks, SHAP explainability, Streamlit app, screenshots and the headline real-data results below — is Aliza's work.
+
+Bassam Zafar's merged contribution ([PR #1](https://github.com/Aliza-Shahid/loan-default-predictor/pull/1), merged 13 Nov 2026, "Fix SHAP display, add tests and LICENSE"): SHAP waterfall values mapped by feature name so missing-value indicators show real 0/1 values, a pytest suite for cleaning/split/preprocessor/saved model, MIT LICENSE, removal of blanket FutureWarning silencing, and README test instructions.
+
+Loan 2.0 additions in this fork: reproducible `src/train.py` (see below), `MODEL_CARD.md`, age-band calibration check, CI workflow, and a small stdlib JSON API (`src/api.py`).
+
+## Reproduce training (2.0)
+
+The Kaggle dataset is not included in this repo, so the default run uses clearly labelled synthetic data with the same schema — synthetic metrics only prove the pipeline runs, they are not real-world performance:
+
+```bash
+python -m src.train                 # synthetic n=8000, seed 42 -> reports/metrics.json
+python -m src.train --data data/raw/cs-training.csv --save-model   # real data, identical code
+```
+
+Both class-weighted and unweighted variants are tuned separately (5-fold stratified CV on the training split only), addressing the earlier caveat that the unweighted final model reused class-weighted hyperparameters. On the synthetic run, ranking was near-identical (test ROC-AUC 0.719 weighted vs 0.717 unweighted) while calibration strongly favoured unweighted (Brier 0.164 vs 0.083) — the same pattern reported on real data in v1. See `reports/metrics.json` and `MODEL_CARD.md`.
 
 ## Why this project
 
@@ -146,7 +165,7 @@ borrower, high risk for a risky one, higher utilization raising risk).
 - The data is from a 2011 Kaggle competition and may not reflect current borrowers.
 - The model uses age as a feature. In real lending, using age is restricted in many places, and a production system would need a fairness review.
 - Predictions are only reliable where the training data is dense, so the app limits inputs to age 18-90, income 500-50,000, utilization 0-1.5 and debt ratio 0-5. At the edges of the original ranges the model was not monotonic (for example, utilization 2.0 scored slightly below 1.0).
-- The tuned hyperparameters were selected with a class-weighted model and reused for the final unweighted model.
+- (Addressed in 2.0 for the reproducible path: both variants are now tuned separately in `src/train.py`. The shipped `models/loan_default_model.joblib` is still the v1 model until retrained on the real dataset.)
 
 ## Future improvements
 
