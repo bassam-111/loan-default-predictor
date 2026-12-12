@@ -1,0 +1,123 @@
+{
+  "data_source": "SYNTHETIC data (n=8000, seed=42); not real borrowers",
+  "n_rows": 8000,
+  "default_rate": 0.0985,
+  "split": "80/20 stratified, seed 42; tuning = 5-fold CV on train only",
+  "class_weighted": {
+    "best_params_tuned_separately": {
+      "max_iter": 100,
+      "learning_rate": 0.08,
+      "max_leaf_nodes": 15
+    },
+    "cv_on_train": {
+      "roc_auc": 0.7277,
+      "pr_auc": 0.2641,
+      "brier": 0.1585
+    },
+    "held_out_test": {
+      "roc_auc": 0.7187,
+      "pr_auc": 0.2528,
+      "brier": 0.1639
+    }
+  },
+  "unweighted_final": {
+    "best_params_tuned_separately": {
+      "max_iter": 150,
+      "learning_rate": 0.06,
+      "max_leaf_nodes": 15
+    },
+    "cv_on_train": {
+      "roc_auc": 0.7313,
+      "pr_auc": 0.2698,
+      "brier": 0.0814
+    },
+    "held_out_test": {
+      "roc_auc": 0.7169,
+      "pr_auc": 0.2666,
+      "brier": 0.0828
+    }
+  },
+  "calibration_deciles_test": [
+    {
+      "decile": 1,
+      "predicted": 0.0138,
+      "actual": 0.0375
+    },
+    {
+      "decile": 2,
+      "predicted": 0.0246,
+      "actual": 0.0187
+    },
+    {
+      "decile": 3,
+      "predicted": 0.033,
+      "actual": 0.05
+    },
+    {
+      "decile": 4,
+      "predicted": 0.0419,
+      "actual": 0.0625
+    },
+    {
+      "decile": 5,
+      "predicted": 0.0522,
+      "actual": 0.0563
+    },
+    {
+      "decile": 6,
+      "predicted": 0.0641,
+      "actual": 0.0813
+    },
+    {
+      "decile": 7,
+      "predicted": 0.0823,
+      "actual": 0.1
+    },
+    {
+      "decile": 8,
+      "predicted": 0.1127,
+      "actual": 0.1375
+    },
+    {
+      "decile": 9,
+      "predicted": 0.1638,
+      "actual": 0.1625
+    },
+    {
+      "decile": 10,
+      "predicted": 0.3476,
+      "actual": 0.2812
+    }
+  ],
+  "age_band_check_test": {
+    "<=35": {
+      "n": 185,
+      "actual_default_rate": 0.173,
+      "mean_predicted": 0.1438,
+      "flagged_at_15pct": 0.3135,
+      "roc_auc": 0.6869
+    },
+    "36-50": {
+      "n": 500,
+      "actual_default_rate": 0.116,
+      "mean_predicted": 0.1004,
+      "flagged_at_15pct": 0.182,
+      "roc_auc": 0.6919
+    },
+    "51-65": {
+      "n": 610,
+      "actual_default_rate": 0.0934,
+      "mean_predicted": 0.0887,
+      "flagged_at_15pct": 0.1459,
+      "roc_auc": 0.7106
+    },
+    "65+": {
+      "n": 305,
+      "actual_default_rate": 0.0361,
+      "mean_predicted": 0.0618,
+      "flagged_at_15pct": 0.0852,
+      "roc_auc": 0.71
+    }
+  },
+  "caveat_addressed": "Each variant tuned separately; unweighted model no longer reuses class-weighted hyperparameters."
+}
